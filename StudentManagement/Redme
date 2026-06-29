@@ -1,0 +1,104 @@
+Student-Management-System/
+│
+├── backend/
+│   │
+│   ├── node_modules/
+│   │
+│   ├── data/
+│   │   └── students.json
+│   │
+│   ├── controllers/
+│   │   ├── studentController.js
+│   │   ├── authController.js
+│   │   └── dashboardController.js
+│   │
+│   ├── routes/
+│   │   ├── studentRoutes.js
+│   │   ├── authRoutes.js
+│   │   └── dashboardRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorHandler.js
+│   │   └── logger.js
+│   │
+│   ├── utils/
+│   │   ├── generateId.js
+│   │   └── readWriteJson.js
+│   │
+│   ├── config/
+│   │   └── corsConfig.js
+│   │
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── frontend/
+│   │
+│   ├── node_modules/
+│   │
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   └── logo.png
+│   │
+│   ├── src/
+│   │
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   ├── icons/
+│   │   │   └── styles/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── StudentCard.jsx
+│   │   │   ├── StudentTable.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   ├── Filter.jsx
+│   │   │   ├── Pagination.jsx
+│   │   │   ├── DashboardCard.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── Modal.jsx
+│   │   │   └── ConfirmDelete.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Students.jsx
+│   │   │   ├── StudentDetails.jsx
+│   │   │   ├── AddStudent.jsx
+│   │   │   ├── EditStudent.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── Settings.jsx
+│   │   │   └── NotFound.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── studentApi.js
+│   │   │   ├── authApi.js
+│   │   │   └── dashboardApi.js
+│   │   │
+│   │   ├── hooks/
+│   │   │   ├── useStudents.js
+│   │   │   └── usePagination.js
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── layouts/
+│   │   │   └── MainLayout.jsx
+│   │   │
+│   │   ├── router/
+│   │   │   └── AppRouter.jsx
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   ├── vite.config.js
+│   └── package-lock.json
+│
+└── README.md
