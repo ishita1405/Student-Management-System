@@ -1,108 +1,44 @@
-import {
-FaChevronLeft,
-FaChevronRight
-} from "react-icons/fa";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const Pagination = ({
-currentPage,
-totalPages,
-onPageChange
-})=>{
+export default function Pagination({ page, totalPages, onPrev, onNext, onGoTo }) {
+  if (totalPages <= 1) return null;
 
-const pages=[];
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
-for(let i=1;i<=totalPages;i++){
+  return (
+    <div className="flex items-center justify-between border-t border-border pt-4">
+      <button
+        type="button"
+        onClick={onPrev}
+        disabled={page <= 1}
+        className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink/70 transition hover:bg-canvas disabled:opacity-40"
+      >
+        <ChevronLeft size={16} /> Previous
+      </button>
 
-pages.push(i)
+      <div className="flex items-center gap-1 font-mono text-xs">
+        {pages.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onGoTo(p)}
+            className={`h-7 w-7 rounded-md transition ${
+              p === page ? "bg-primary text-white" : "text-muted hover:bg-canvas"
+            }`}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
 
+      <button
+        type="button"
+        onClick={onNext}
+        disabled={page >= totalPages}
+        className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink/70 transition hover:bg-canvas disabled:opacity-40"
+      >
+        Next <ChevronRight size={16} />
+      </button>
+    </div>
+  );
 }
-
-return(
-
-<div className="flex justify-center mt-10">
-
-<div className="flex items-center gap-2 bg-white rounded-2xl shadow-lg border p-3">
-
-<button
-
-disabled={currentPage===1}
-
-onClick={()=>onPageChange(currentPage-1)}
-
-className="h-11 w-11 rounded-xl border hover:bg-indigo-600 hover:text-white disabled:opacity-40"
-
->
-
-<FaChevronLeft/>
-
-</button>
-
-{
-
-pages.map(page=>(
-
-<button
-
-key={page}
-
-onClick={()=>onPageChange(page)}
-
-className={`
-
-h-11
-
-w-11
-
-rounded-xl
-
-font-semibold
-
-transition
-
-${currentPage===page
-
-?
-
-"bg-gradient-to-r from-indigo-600 to-blue-600 text-white"
-
-:
-
-"hover:bg-slate-100"
-
-}
-
-`}
-
->
-
-{page}
-
-</button>
-
-))
-
-}
-
-<button
-
-disabled={currentPage===totalPages}
-
-onClick={()=>onPageChange(currentPage+1)}
-
-className="h-11 w-11 rounded-xl border hover:bg-indigo-600 hover:text-white disabled:opacity-40"
-
->
-
-<FaChevronRight/>
-
-</button>
-
-</div>
-
-</div>
-
-)
-
-}
-
-export default Pagination

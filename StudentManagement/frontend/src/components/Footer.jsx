@@ -1,69 +1,10 @@
-import {
- FaGithub,
- FaLinkedin,
- FaHeart,
-} from "react-icons/fa";
-
-const Footer = () => {
-
+export default function Footer() {
   return (
-
-<footer className="bg-white border-t">
-
-<div className="max-w-7xl mx-auto py-6 px-8">
-
-<div className="flex flex-col md:flex-row justify-between items-center gap-4">
-
-<div>
-
-<h2 className="font-bold text-xl">
-
-Student Registry
-
-</h2>
-
-<p className="text-gray-500 text-sm">
-
-Official Academic Records Management System
-
-</p>
-
-</div>
-
-<div className="flex items-center gap-5">
-
-<a href="#" className="hover:text-indigo-600">
-
-<FaGithub size={20}/>
-
-</a>
-
-<a href="#" className="hover:text-indigo-600">
-
-<FaLinkedin size={20}/>
-
-</a>
-
-</div>
-
-<div className="flex items-center gap-2 text-sm text-gray-500">
-
-Made with
-
-<FaHeart className="text-red-500"/>
-
-by Ishita Nimje
-
-</div>
-
-</div>
-
-</div>
-
-</footer>
-
+    <footer className="border-t border-border bg-surface py-5">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-1 px-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>© {new Date().getFullYear()} Registrar — Student Management System.</p>
+        <p className="font-mono">Records held locally · No data leaves this server.</p>
+      </div>
+    </footer>
   );
-
-};
-
-export default Footer;
+}

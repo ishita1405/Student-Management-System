@@ -1,4 +1,3 @@
-cat > usePagination.js << 'EOF'
 import { useMemo, useState } from "react";
 
 /**
@@ -32,4 +31,3 @@ export default function usePagination({ initialPage = 1, totalPages = 1 } = {}) 
 
   return { page, setPage, nextPage, prevPage, goToPage, canGoNext, canGoPrev, pageNumbers };
 }
-

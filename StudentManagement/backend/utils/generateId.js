@@ -1,3 +1,4 @@
+const { v4: uuidv4 } = require("uuid");
 
 /**
  * Generates a human-friendly, registry-style student ID like

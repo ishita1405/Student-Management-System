@@ -1,4 +1,3 @@
-
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { readJson, writeJson } = require("../utils/readWriteJson");
@@ -115,4 +114,3 @@ async function updateProfile(req, res, next) {
 }
 
 module.exports = { register, login, getProfile, updateProfile };
-

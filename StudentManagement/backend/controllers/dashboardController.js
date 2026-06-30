@@ -55,3 +55,4 @@ function getStats(req, res, next) {
   }
 }
 
+module.exports = { getStats };

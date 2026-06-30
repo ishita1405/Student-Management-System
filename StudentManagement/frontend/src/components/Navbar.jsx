@@ -1,114 +1,56 @@
-import {
-  FaBars,
-  FaBell,
-  FaSearch,
-  FaUserCircle,
-  FaChevronDown,
-} from "react-icons/fa";
+import { Menu, Search, Bell } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const Navbar = ({ toggleSidebar }) => {
+export default function Navbar({ onMenuClick }) {
+  const { user } = useAuth();
+  const initials = user?.name
+    ? user.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()
+    : "—";
+
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/80 border-b border-gray-200">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          className="p-2 transition rounded-lg text-ink hover:bg-canvas lg:hidden"
+          aria-label="Toggle navigation menu"
+        >
+          <Menu size={20} />
+        </button>
 
-      <div className="h-16 flex items-center justify-between px-6">
+        <Link to="/dashboard" className="flex items-center gap-2.5">
+          <span className="flex items-center justify-center text-sm font-semibold text-white rounded-full h-9 w-9 bg-primary font-display id-stripe">
+            S
+          </span>
+          <span className="hidden text-lg font-semibold tracking-tight font-display sm:block">
+          Stratford College
 
-        {/* Left */}
+          </span>
+        </Link>
 
-        <div className="flex items-center gap-4">
+        
 
+        <div className="flex items-center gap-3 ml-auto">
           <button
-            onClick={toggleSidebar}
-            className="lg:hidden text-2xl"
+            type="button"
+            className="relative p-2 transition rounded-full text-muted hover:bg-canvas hover:text-ink"
+            aria-label="Notifications"
           >
-            <FaBars />
+            <Bell size={18} />
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
           </button>
 
-          <div>
-
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent">
-
-              Student Registry
-
-            </h1>
-
-            <p className="text-xs text-gray-500">
-
-              Academic Management Portal
-
-            </p>
-
-          </div>
-
+          <Link
+            to="/profile"
+            className="flex items-center justify-center font-mono text-xs font-semibold rounded-full h-9 w-9 bg-primary/10 text-primary"
+            title={user?.name || "Profile"}
+          >
+            {initials}
+          </Link>
         </div>
-
-        {/* Center */}
-
-        <div className="hidden md:flex items-center bg-gray-100 rounded-xl px-4 w-[380px]">
-
-          <FaSearch className="text-gray-500"/>
-
-          <input
-            placeholder="Search students..."
-            className="bg-transparent outline-none px-3 py-3 w-full"
-          />
-
-          <kbd className="text-xs bg-white rounded px-2 py-1 border">
-
-            Ctrl K
-
-          </kbd>
-
-        </div>
-
-        {/* Right */}
-
-        <div className="flex items-center gap-6">
-
-          <button className="relative">
-
-            <FaBell className="text-xl text-gray-600"/>
-
-            <span className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
-
-              4
-
-            </span>
-
-          </button>
-
-          <div className="flex items-center gap-3 cursor-pointer">
-
-            <img
-              src="https://i.pravatar.cc/100"
-              className="h-11 w-11 rounded-full border-2 border-indigo-500"
-            />
-
-            <div className="hidden md:block">
-
-              <h2 className="font-semibold">
-
-                Ishita Nimje
-
-              </h2>
-
-              <p className="text-xs text-gray-500">
-
-                Administrator
-
-              </p>
-
-            </div>
-
-            <FaChevronDown className="text-gray-500"/>
-
-          </div>
-
-        </div>
-
       </div>
-
     </header>
   );
-};
-
-export default Navbar;
+}

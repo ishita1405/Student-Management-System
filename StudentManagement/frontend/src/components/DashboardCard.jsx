@@ -1,85 +1,25 @@
-import {
-  FaArrowTrendUp,
-  FaArrowTrendDown
-} from "react-icons/fa6";
+export default function DashboardCard({ label, value, hint, icon: Icon, tone = "primary" }) {
+  const toneStyles = {
+    primary: "bg-primary/10 text-primary",
+    success: "bg-success/10 text-success",
+    accent: "bg-accent/10 text-accent-dark",
+    danger: "bg-danger/10 text-danger",
+  };
 
-const DashboardCard = ({
-  title,
-  value,
-  icon,
-  color = "from-blue-500 to-indigo-600",
-  percentage = 0,
-  increase = true,
-}) => {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-white shadow-lg border border-slate-200 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-
-      {/* Decorative Background */}
-      <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-slate-100 opacity-50"></div>
-
-      {/* Registry Stamp */}
-      <div className="absolute top-4 right-4 rotate-12 border-2 border-red-400 rounded-full px-3 py-1 text-[10px] font-bold text-red-500 uppercase tracking-widest">
-        Verified
-      </div>
-
-      <div className="p-6">
-
-        <div className="flex justify-between items-start">
-
-          <div>
-
-            <p className="uppercase tracking-widest text-xs text-gray-400">
-              {title}
-            </p>
-
-            <h2 className="text-4xl font-bold mt-3 text-slate-800">
-              {value}
-            </h2>
-
-          </div>
-
-          <div
-            className={`h-16 w-16 rounded-2xl bg-gradient-to-r ${color} flex items-center justify-center text-white text-3xl shadow-lg`}
-          >
-            {icon}
-          </div>
-
+    <div className="rounded-card border border-border bg-surface p-5 shadow-card">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="tab-index-label text-muted">{label.toUpperCase()}</p>
+          <p className="mt-2 font-display text-3xl font-semibold text-ink">{value}</p>
+          {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
         </div>
-
-        <div className="mt-8 flex items-center justify-between">
-
-          <div
-            className={`flex items-center gap-2 text-sm font-semibold ${
-              increase
-                ? "text-green-600"
-                : "text-red-500"
-            }`}
-          >
-            {increase ? (
-              <FaArrowTrendUp />
-            ) : (
-              <FaArrowTrendDown />
-            )}
-
-            {percentage}%
-
-          </div>
-
-          <span className="text-xs text-gray-400 tracking-wide">
-            Compared to last month
+        {Icon && (
+          <span className={`rounded-lg p-2.5 ${toneStyles[tone]}`}>
+            <Icon size={18} />
           </span>
-
-        </div>
-
+        )}
       </div>
-
-      {/* Bottom Accent */}
-      <div
-        className={`h-2 bg-gradient-to-r ${color}`}
-      ></div>
-
     </div>
   );
-};
-
-export default DashboardCard;
+}

@@ -1,190 +1,99 @@
-import {
-  FaEye,
-  FaPen,
-  FaTrash
-} from "react-icons/fa";
-
-const StudentTable = ({
-  students,
-  onView,
-  onEdit,
-  onDelete
-}) => {
-  return (
-
-<div className="overflow-hidden rounded-3xl border bg-white shadow-xl">
-
-<div className="border-b bg-gradient-to-r from-slate-900 to-slate-700 p-5">
-
-<h2 className="text-xl font-bold text-white">
-
-Student Registry
-
-</h2>
-
-<p className="text-sm text-slate-300">
-
-Official Academic Records
-
-</p>
-
-</div>
-
-<div className="overflow-x-auto">
-
-<table className="min-w-full">
-
-<thead className="bg-slate-100">
-
-<tr>
-
-<th className="px-6 py-4 text-left">
-Student
-</th>
-
-<th className="px-6 py-4 text-left">
-ID
-</th>
-
-<th className="px-6 py-4 text-left">
-Department
-</th>
-
-<th className="px-6 py-4 text-left">
-Year
-</th>
-
-<th className="px-6 py-4 text-left">
-Status
-</th>
-
-<th className="px-6 py-4 text-center">
-Actions
-</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-{students.map((student)=>(
-<tr
-key={student.id}
-className="transition hover:bg-indigo-50"
->
-
-<td className="px-6 py-5">
-
-<div className="flex items-center gap-4">
-
-<img
-src={student.image}
-className="h-14 w-14 rounded-xl object-cover"
-/>
-
-<div>
-
-<h3 className="font-semibold">
-
-{student.name}
-
-</h3>
-
-<p className="text-sm text-gray-500">
-
-{student.email}
-
-</p>
-
-</div>
-
-</div>
-
-</td>
-
-<td className="font-semibold px-6">
-
-#{student.studentId}
-
-</td>
-
-<td className="px-6">
-
-{student.department}
-
-</td>
-
-<td className="px-6">
-
-{student.year}
-
-</td>
-
-<td className="px-6">
-
-<span
-className={`rounded-full px-3 py-2 text-xs font-semibold ${
-student.status==="Active"
-?"bg-green-100 text-green-700"
-:"bg-red-100 text-red-700"
-}`}
->
-
-{student.status}
-
-</span>
-
-</td>
-
-<td className="px-6">
-
-<div className="flex justify-center gap-3">
-
-<button
-onClick={()=>onView(student)}
-className="rounded-lg bg-blue-100 p-3 text-blue-600 transition hover:bg-blue-600 hover:text-white"
->
-
-<FaEye/>
-
-</button>
-
-<button
-onClick={()=>onEdit(student)}
-className="rounded-lg bg-orange-100 p-3 text-orange-600 transition hover:bg-orange-600 hover:text-white"
->
-
-<FaPen/>
-
-</button>
-
-<button
-onClick={()=>onDelete(student)}
-className="rounded-lg bg-red-100 p-3 text-red-600 transition hover:bg-red-600 hover:text-white"
->
-
-<FaTrash/>
-
-</button>
-
-</div>
-
-</td>
-
-</tr>
-
-))}
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-  );
+import { Link } from "react-router-dom";
+import { Eye, Pencil, Trash2 } from "lucide-react";
+
+const statusStyles = {
+  Active: "bg-success/10 text-success",
+  "On Leave": "bg-accent/10 text-accent-dark",
+  Graduated: "bg-primary/10 text-primary",
 };
 
-export default StudentTable;
+export default function StudentTable({ students, onDelete }) {
+  if (students.length === 0) {
+    return (
+      <div className="rounded-card border border-dashed border-border bg-surface py-16 text-center">
+        <p className="font-display text-lg font-medium text-ink">No records match this view</p>
+        <p className="mt-1 text-sm text-muted">Try adjusting your search or filters.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-x-auto rounded-card border border-border bg-surface shadow-card">
+      <table className="w-full min-w-[720px] text-left text-sm">
+        <thead>
+          <tr className="border-b border-border bg-canvas/60 text-xs text-muted">
+            <th className="tab-index-label px-4 py-3 font-medium">ID</th>
+            <th className="px-4 py-3 font-medium">Student</th>
+            <th className="px-4 py-3 font-medium">Course</th>
+            <th className="px-4 py-3 font-medium">Year</th>
+            <th className="px-4 py-3 font-medium">GPA</th>
+            <th className="px-4 py-3 font-medium">Status</th>
+            <th className="px-4 py-3 text-right font-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {students.map((s) => (
+            <tr key={s.id} className="border-b border-border last:border-0 hover:bg-canvas/40">
+              <td className="px-4 py-3 font-mono text-xs text-muted">{s.id}</td>
+              <td className="px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
+                    style={{ backgroundColor: s.avatarColor }}
+                  >
+                    {s.firstName[0]}
+                    {s.lastName[0]}
+                  </span>
+                  <div>
+                    <p className="font-medium text-ink">
+                      {s.firstName} {s.lastName}
+                    </p>
+                    <p className="text-xs text-muted">{s.email}</p>
+                  </div>
+                </div>
+              </td>
+              <td className="px-4 py-3 text-ink/80">{s.course}</td>
+              <td className="px-4 py-3 text-ink/80">Year {s.year}</td>
+              <td className="px-4 py-3 font-mono text-ink/80">{s.gpa?.toFixed(1)}</td>
+              <td className="px-4 py-3">
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                    statusStyles[s.status] || "bg-canvas text-muted"
+                  }`}
+                >
+                  {s.status}
+                </span>
+              </td>
+              <td className="px-4 py-3">
+                <div className="flex items-center justify-end gap-1.5">
+                  <Link
+                    to={`/students/${s.id}`}
+                    className="rounded-md p-1.5 text-muted transition hover:bg-canvas hover:text-primary"
+                    aria-label={`View ${s.firstName} ${s.lastName}`}
+                  >
+                    <Eye size={15} />
+                  </Link>
+                  <Link
+                    to={`/students/${s.id}/edit`}
+                    className="rounded-md p-1.5 text-muted transition hover:bg-canvas hover:text-primary"
+                    aria-label={`Edit ${s.firstName} ${s.lastName}`}
+                  >
+                    <Pencil size={15} />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => onDelete(s)}
+                    className="rounded-md p-1.5 text-muted transition hover:bg-danger/10 hover:text-danger"
+                    aria-label={`Remove ${s.firstName} ${s.lastName}`}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

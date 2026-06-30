@@ -1,80 +1,16 @@
-import { FaSearch, FaTimes } from "react-icons/fa";
+import { Search } from "lucide-react";
 
-const SearchBar = ({
-    value,
-    onChange,
-    onClear,
-    placeholder = "Search students..."
-}) => {
-
-    return (
-
-<div className="relative w-full">
-
-<div
-className="
-flex
-items-center
-rounded-2xl
-bg-white
-border
-border-slate-200
-shadow-md
-focus-within:ring-2
-focus-within:ring-indigo-500
-transition
-">
-
-<div className="px-5">
-
-<FaSearch className="text-gray-400"/>
-
-</div>
-
-<input
-
-value={value}
-
-onChange={onChange}
-
-placeholder={placeholder}
-
-className="w-full py-4 outline-none bg-transparent"
-
-/>
-
-{value && (
-
-<button
-
-onClick={onClear}
-
-className="px-5 text-gray-400 hover:text-red-500"
-
->
-
-<FaTimes/>
-
-</button>
-
-)}
-
-<div className="hidden lg:flex mr-4">
-
-<span className="rounded-lg border px-2 py-1 text-xs bg-slate-100">
-
-Ctrl K
-
-</span>
-
-</div>
-
-</div>
-
-</div>
-
-    )
-
+export default function SearchBar({ value, onChange, placeholder = "Search by name, email, or ID…" }) {
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-sm focus-within:border-primary">
+      <Search size={16} className="text-muted" />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
+      />
+    </div>
+  );
 }
-
-export default SearchBar;

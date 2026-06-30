@@ -1,4 +1,3 @@
-
 import Modal from "./Modal.jsx";
 
 export default function ConfirmDelete({ open, studentName, onCancel, onConfirm, loading }) {

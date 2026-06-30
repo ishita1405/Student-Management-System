@@ -1,36 +1,34 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
-const student = require("./data/student.json");
+
+const corsOptions = require("./config/corsConfig");
+const logger = require("./middleware/logger");
+const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
+
+const authRoutes = require("./routes/authRoutes");
+const studentRoutes = require("./routes/studentRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+
 const app = express();
 
-//Allow requests from any react frontend
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
-
-app.use(express.json())
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use(logger);
 
 app.get("/", (req, res) => {
-    res.json("Backend Running");
-
+  res.json({ success: true, message: "Student Management System API is running." });
 });
 
-app.get("/student", (req, res) => {
-    res.json(student);
-});
+app.use("/api/auth", authRoutes);
+app.use("/api/students", studentRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
-app.get("/student/:id",(req,res)=>{
-    const id = Number(req.params.id);
-    const student = students.find(s => s.id === id); 
+app.use(notFoundHandler);
+app.use(errorHandler);
 
-    if(!student) {
-        return res.status(404).json({
-            message: "Student not found"
-        })
-    }
-    res.json(student);
-});
-
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Student Management System API listening on http://localhost:${PORT}`);
 });
